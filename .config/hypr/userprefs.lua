@@ -89,6 +89,7 @@ hl.env("XCURSOR_SIZE", 24)
 
 -- Autostart
 hl.on("hyprland.start", function()
+	hl.exec_cmd("hyprlock")
 	hl.exec_cmd('hyprctl setcursor "BreezeX-RosePine-Linux" 24')
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("wayvnc")
