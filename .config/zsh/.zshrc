@@ -55,10 +55,21 @@ if [[ ! -f "$fzf_cache" || "$(command -v fzf)" -nt "$fzf_cache" ]]; then
 fi
 source "$fzf_cache"
 
-export FZF_DEFAULT_OPTS="--layout=reverse --bind 'ctrl-a:first,ctrl-e:last'"
+export FZF_DEFAULT_COMMAND="fd --type f --hidden --follow --exclude .git"
+# walker-skip only affects fzf's built-in walker (ALT-C); fd already respects .gitignore
+export FZF_DEFAULT_OPTS="--layout=reverse --bind 'ctrl-a:first,ctrl-e:last'
+  --walker-skip .git,node_modules,target,.cache
+  --bind 'ctrl-y:execute-silent(wl-copy -- {})+abort'"
 
 # Ctrl+T
 export FZF_CTRL_T_COMMAND="fd --hidden --follow --exclude .git"
+export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always {}'"
+
+# Alt+C
+export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always --icons=auto {}'"
+
+# Ctrl+R
+export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window down:3:hidden:wrap --bind '?:toggle-preview'"
 
 # ** completion
 _fzf_compgen_path() {
