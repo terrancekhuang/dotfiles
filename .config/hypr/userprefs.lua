@@ -92,7 +92,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprlock")
 	hl.exec_cmd('hyprctl setcursor "BreezeX-RosePine-Linux" 24')
 	hl.exec_cmd("hyprpaper")
-	hl.exec_cmd("wayvnc")
+	hl.exec_cmd("wayvnc -g -f 60")
 end)
 
 hl.config({
