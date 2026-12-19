@@ -28,12 +28,12 @@ window#waybar { background: rgba(0,0,0,0.3); color: #ffffff; }
 }
 
 /* icon-only modules: equal width, and Propo so glyphs center instead of overflowing their cell */
-#custom-keepawake, #network, #custom-vpn, #bluetooth {
+#custom-keepawake, #network, #custom-vpn, #custom-bluetooth {
   font-family: "JetBrainsMono Nerd Font Propo";
   min-width: 14px;
 }
 /* custom modules have a wrapper that also gets the 6px padding from `*`; cancel it */
-#custom-keepawake, #custom-vpn { margin: 0 -6px; }
+#custom-keepawake, #custom-vpn, #custom-bluetooth { margin: 0 -6px; }
 
 #window, #tray, #clock { background: transparent;}
 

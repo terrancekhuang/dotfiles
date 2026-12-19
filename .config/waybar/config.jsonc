@@ -21,7 +21,7 @@
         "custom/keepawake",
         "network",
         "custom/vpn",
-        "bluetooth",
+        "custom/bluetooth",
         "custom/separator",
         "disk",
         "cpu",
@@ -194,16 +194,19 @@
         "markup": "pango",
         "format": "<span color='#98C379'>󰖂</span>"
     },
-    "bluetooth": {
-        "interval": 5,
+    "custom/bluetooth": {
+        "exec": "~/.config/waybar/scripts/bluetooth-status.sh",
+        "return-type": "json",
+        "interval": 3,
+        "signal": 9,
         "markup": "pango",
-        "format": "<span color='#ABB2BF'>󰂯</span>",
-        "format-off": "<span color='#ffffff'>󰂲</span>",
-        "format-no-controller": "<span color='#ffffff'>󰂲</span>",
-        "format-connected": "<span color='#61AFEF'>󰂱</span>",
-        "tooltip-format": "Bluetooth: {status}",
-        "tooltip-format-connected": "Bluetooth: {device_alias}",
+        "format": "{icon}",
+        "format-icons": {
+            "on": "<span color='#ABB2BF'>󰂯</span>",
+            "off": "<span color='#ffffff'>󰂲</span>",
+            "connected": "<span color='#61AFEF'>󰂱</span>"
+        },
         "on-click": "blueman-manager",
-        "on-click-right": "bluetoothctl show | grep -q 'Powered: yes' && bluetoothctl power off || bluetoothctl power on"
+        "on-click-right": "bluetoothctl show | grep -q 'Powered: yes' && bluetoothctl power off || bluetoothctl power on; pkill -RTMIN+9 waybar"
     }
 }
