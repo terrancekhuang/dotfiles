@@ -27,6 +27,14 @@ window#waybar { background: rgba(0,0,0,0.3); color: #ffffff; }
   border-radius: 8px;
 }
 
+/* icon-only modules: equal width, and Propo so glyphs center instead of overflowing their cell */
+#custom-keepawake, #network, #custom-vpn, #bluetooth {
+  font-family: "JetBrainsMono Nerd Font Propo";
+  min-width: 14px;
+}
+/* custom modules have a wrapper that also gets the 6px padding from `*`; cancel it */
+#custom-keepawake, #custom-vpn { margin: 0 -6px; }
+
 #window, #tray, #clock { background: transparent;}
 
 #tray {
