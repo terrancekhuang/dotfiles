@@ -6,3 +6,8 @@ export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 
 typeset -U path
 path=("$HOME/.local/bin" $path)
+
+# SSH sessions: pull the live Hyprland/Wayland env that uwsm exports to systemd --user
+if [[ -n $SSH_CONNECTION && -z $WAYLAND_DISPLAY ]]; then
+  eval "$(systemctl --user show-environment 2>/dev/null | grep -E '^(WAYLAND_DISPLAY|DISPLAY|HYPRLAND_INSTANCE_SIGNATURE|XDG_SESSION_TYPE)=' | sed 's/^/export /')"
+fi
