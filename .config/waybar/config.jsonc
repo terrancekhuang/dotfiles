@@ -202,11 +202,11 @@
         "markup": "pango",
         "format": "{icon}",
         "format-icons": {
-            "on": "<span color='#ABB2BF'>󰂯</span>",
+            "on": "<span color='#ffffff'>󰂯</span>",
             "off": "<span color='#ffffff'>󰂲</span>",
             "connected": "<span color='#61AFEF'>󰂱</span>"
         },
         "on-click": "blueman-manager",
-        "on-click-right": "bluetoothctl show | grep -q 'Powered: yes' && bluetoothctl power off || bluetoothctl power on; pkill -RTMIN+9 waybar"
+        "on-click-right": "rfkill toggle bluetooth; sleep 0.5; pkill -RTMIN+9 waybar"
     }
 }
