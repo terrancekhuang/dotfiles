@@ -4,8 +4,6 @@
 
 ws=$1
 
-trap 'kill 0 2>/dev/null' EXIT
-
 icons=(
   ""        # 0 unused
   ""        # 1 terminal
@@ -48,7 +46,7 @@ current_occ=$(is_occupied && echo 1 || echo 0)
 emit "$current_active" "$current_occ"
 
 socket="$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock"
-socat -U - UNIX-CONNECT:"$socket" | while read -r line; do
+while read -r line; do
   [[ $line =~ ^(workspace|openwindow|closewindow|movewindow) ]] || continue
 
   if [[ $line == workspace\>\>* ]]; then
@@ -64,4 +62,6 @@ socat -U - UNIX-CONNECT:"$socket" | while read -r line; do
     current_active=$new_active
     current_occ=$new_occ
   fi
-done
+# No pipeline: its subshell would outlive this script if Waybar kills it.
+# --pdeathsig ends socat whenever this script dies, even by SIGKILL.
+done < <(exec setpriv --pdeathsig TERM socat -U - UNIX-CONNECT:"$socket")
